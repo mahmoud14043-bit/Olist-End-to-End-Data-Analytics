@@ -40,7 +40,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
 * Analyzes order basket composition, Units Per Transaction (UPT), and product-level merchandising performance.
 * Evaluates how multi-item orders contribute to total revenue and shipping structure.
 
-![Basket and Merchandising](powerbi/basket%20and%20merchandising.png)
+![Basket and Merchandising](basket%20and%20merchandising.png)
 
 ---
 
@@ -63,7 +63,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
   * **Credit Card Dominance:** Credit cards account for **`78.47%`** (`12.35M`) of total payment volume with the highest average transaction value (`163`), followed by Boleto (`17.96%`, `2.83M`).
   * **Category Financing Behavior:** High-ticket categories such as *relogios_presentes* (`67.45%` installment rate, `224.42` avg payment) and *cama_mesa_banho* (`63.34%`) rely heavily on installment plans compared to lower-ticket categories like *telefonia* (`39.95%`).
 
-![Payments and Installments](powerbi/payments%20and%20installments.png)
+![Payments and Installments](payments%20and%20installments.png)
 
 ---
 
@@ -78,7 +78,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
   * **Delivery Speed Drives Customer Satisfaction:** Comparing `On-Time Delivery Rate %`, `Late Delivery Rate %`, and `avg review score` across states demonstrates a clear inverse relationship—states with higher late delivery rates (e.g., `RN` at `10.76%`, `MS` at `11.55%`, `TO` at `12.77%`) experience noticeable drops in average review scores compared to high-punctuality states like `PR` (`95.00%` on-time, `4.21` avg review).
   * **Regional Logistics Breakdown:** Combines geographic order distribution (`delivered order by customer_city`) with a full state-level operational scorecard (`state metrics`).
 
-![Retention Funnel CX Sellers](powerbi/retention%20funnel%20cx%20sellers.png)
+![Retention Funnel CX Sellers](retention%20funnel%20cx%20sellers.png)
 
 ---
 
