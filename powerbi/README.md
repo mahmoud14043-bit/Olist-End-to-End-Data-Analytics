@@ -83,7 +83,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
 ---
 
 ## 🛠️ Tech Stack & Tools
-* **Database & ETL:** SQL Server (T-SQL, Star/Galaxy Schema Modeling, CTEs, Window Functions, Aggregations)
+* **Database & ETL:** SQL Server (T-SQL, Star Schema Modeling, CTEs, Window Functions, Aggregations)
 * **BI & Visualization:** Power BI Desktop (DAX, `CROSSFILTER` modeling, KPI cards, Pareto & Dual-Axis Combo Charts, Geographic Maps)
 * **Version Control & Documentation:** Git & GitHub
 
