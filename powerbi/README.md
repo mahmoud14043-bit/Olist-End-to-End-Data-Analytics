@@ -19,7 +19,7 @@ The data warehouse is modeled around the central **`olist fact_order`** table co
   * `dim_date` & `olist dim_customer` ➔ `olist fact_order`
   * `olist dim_category` & `olist dim_seller` ➔ `olist fact_order_item`
 
-![Data Model Relationships](images/Relationships.png)
+![Data Model Relationships](powerbi/Relationships.png)
 
 ### Key DAX Modeling Technique
 To keep the model fast and free of relationship ambiguity, bidirectional filtering was avoided at the schema level. Instead, targeted **`CROSSFILTER(..., BOTH)`** expressions were applied inside specific DAX measures (such as `Installment Adoption Rate %` and `avg review score`) to propagate filters accurately across `fact_order_item` ➔ `fact_order` ➔ `fact_payment` / `dim_reviews` while keeping baseline denominators (`[valid order]`, `[delivered order]`) unaffected.
@@ -32,7 +32,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
 * Tracks overall Gross Merchandise Value (GMV), net product revenue, freight costs, and order volume trends across years (`2016–2018`).
 * Provides high-level executive KPIs and time-series performance comparisons.
 
-![GMV and Revenue](images/01_gmv_and_revenue.png)
+![GMV and Revenue](gmv%20and%20revenue.png)
 
 ---
 
@@ -40,7 +40,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
 * Analyzes order basket composition, Units Per Transaction (UPT), and product-level merchandising performance.
 * Evaluates how multi-item orders contribute to total revenue and shipping structure.
 
-![Basket and Merchandising](images/02_basket_and_merchandising.png)
+![Basket and Merchandising](powerbi/basket%20and%20merchandising.png)
 
 ---
 
@@ -48,7 +48,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
 * Applies the **80/20 Pareto Principle** across product categories to identify the vital few categories driving the majority of Olist's revenue.
 * Ranks categories by revenue contribution and cumulative share %.
 
-![Category Mix Pareto](images/03_category_mix_pareto.png)
+![Category Mix Pareto](category%20mix%20pareto.png)
 
 ---
 
@@ -63,7 +63,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
   * **Credit Card Dominance:** Credit cards account for **`78.47%`** (`12.35M`) of total payment volume with the highest average transaction value (`163`), followed by Boleto (`17.96%`, `2.83M`).
   * **Category Financing Behavior:** High-ticket categories such as *relogios_presentes* (`67.45%` installment rate, `224.42` avg payment) and *cama_mesa_banho* (`63.34%`) rely heavily on installment plans compared to lower-ticket categories like *telefonia* (`39.95%`).
 
-![Payments and Installments](images/04_payments_and_installments.png)
+![Payments and Installments](powerbi/payments%20and%20installments.png)
 
 ---
 
@@ -78,7 +78,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
   * **Delivery Speed Drives Customer Satisfaction:** Comparing `On-Time Delivery Rate %`, `Late Delivery Rate %`, and `avg review score` across states demonstrates a clear inverse relationship—states with higher late delivery rates (e.g., `RN` at `10.76%`, `MS` at `11.55%`, `TO` at `12.77%`) experience noticeable drops in average review scores compared to high-punctuality states like `PR` (`95.00%` on-time, `4.21` avg review).
   * **Regional Logistics Breakdown:** Combines geographic order distribution (`delivered order by customer_city`) with a full state-level operational scorecard (`state metrics`).
 
-![Retention Funnel CX Sellers](images/05_retention_funnel_cx_sellers.png)
+![Retention Funnel CX Sellers](powerbi/retention%20funnel%20cx%20sellers.png)
 
 ---
 
