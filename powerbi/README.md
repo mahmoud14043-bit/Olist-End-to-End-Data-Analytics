@@ -40,7 +40,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
 * Analyzes order basket composition, Units Per Transaction (UPT), and product-level merchandising performance.
 * Evaluates how multi-item orders contribute to total revenue and shipping structure.
 
-![Basket and Merchandising](basket%20and%20merchandising.png)
+![Basket and Merchandising]()
 
 ---
 
