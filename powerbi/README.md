@@ -50,7 +50,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
 
 
 
-### 1. GMV & Revenue (`01_gmv_and_revenue.png`)
+### 1. GMV & Revenue (`01_gmv_and_revenue.jpg`)
 
 Tracks overall Gross Merchandise Value (GMV), net product revenue, freight costs, and order volume trends across years (`2016–2018`).
 Provides high-level executive KPIs and time-series performance comparisons.
@@ -64,7 +64,7 @@ Provides high-level executive KPIs and time-series performance comparisons.
 
 
 
-### 2. Basket & Merchandising (`02_basket_and_merchandising.png`)
+### 2. Basket & Merchandising (`02_basket_and_merchandising.jpg`)
 
 Analyzes order basket composition, Units Per Transaction (UPT), and product-level merchandising performance.
 Evaluates how multi-item orders contribute to total revenue and shipping structure.
@@ -78,7 +78,7 @@ Evaluates how multi-item orders contribute to total revenue and shipping structu
 
 
 
-### 3. Category Mix & Pareto Analysis (`03_category_mix_pareto.png`)
+### 3. Category Mix & Pareto Analysis (`03_category_mix_pareto.jpg`)
 
 Applies the **80/20 Pareto Principle** across product categories to identify the vital few categories driving the majority of Olist's revenue.
 Ranks categories by revenue contribution and cumulative share %.
@@ -92,7 +92,7 @@ Ranks categories by revenue contribution and cumulative share %.
 
 
 
-### 4. Payments & Installments (`04_payments_and_installments.png`)
+### 4. Payments & Installments (`04_payments_and_installments.jpg`)
 
 **Headline KPIs:**
 **Total Payment Value:** `15.74M` (`15,739,137.01`)
@@ -113,7 +113,7 @@ Ranks categories by revenue contribution and cumulative share %.
 
 
 
-### 5. Retention Funnel, CX & Delivery Performance (`05_retention_funnel_cx_sellers.png`)
+### 5. Retention Funnel, CX & Delivery Performance (`05_retention_funnel_cx_sellers.jpg`)
 
 **Headline KPIs:**
 **On-Time Delivery Rate:** `91.88%` (`deliverd_date <= estimated_date`)
