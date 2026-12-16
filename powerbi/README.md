@@ -1,14 +1,14 @@
 # Olist Brazilian E-Commerce End-to-End Analytics (SQL Server & Power BI)
 
-##  Project Overview
+## Project Overview
 An end-to-end Business Intelligence and Data Analytics project built on the **Brazilian E-Commerce Public Dataset by Olist**. The project transforms raw transactional data into a normalized **Galaxy / Star Schema** in **SQL Server** and delivers an interactive **5-page Power BI Dashboard** covering revenue performance, basket merchandising, Pareto category concentration, payment & installment behavior, and customer experience (CX) & delivery logistics.
 
 Every KPI and analytical breakdown in Power BI was validated **1:1 against T-SQL queries** to ensure complete data integrity and metric parity.
 
 ---
 
-##  Data Model & Relationships
-The data warehouse is modeled around the central **`olist fact_order`** table connected via clean **One-to-Many (`1:*`) single-direction relationships** to dimension and detail fact tables:
+## Data Model & DAX Architecture
+The analytical model is built around the central **`olist fact_order`** table connected via clean **One-to-Many (`1:*`) single-direction relationships** to dimension and detail fact tables:
 
 * **Core Fact Table:** `olist fact_order`
 * **Order-Level Detail Fact Tables (`1:*` from `fact_order`):**
@@ -18,41 +18,54 @@ The data warehouse is modeled around the central **`olist fact_order`** table co
 * **Dimension Tables (`1:*`):**
   * `dim_date` & `olist dim_customer` ➔ `olist fact_order`
   * `olist dim_category` & `olist dim_seller` ➔ `olist fact_order_item`
-
-
-
-### Key DAX Modeling Technique
-To keep the model fast and free of relationship ambiguity, bidirectional filtering was avoided at the schema level. Instead, targeted **`CROSSFILTER(..., BOTH)`** expressions were applied inside specific DAX measures (such as `Installment Adoption Rate %` and `avg review score`) to propagate filters accurately across `fact_order_item` ➔ `fact_order` ➔ `fact_payment` / `dim_reviews` while keeping baseline denominators (`[valid order]`, `[delivered order]`) unaffected.
+* **Targeted Filter Propagation:** Bidirectional filtering was avoided at the schema level to maintain model performance and prevent ambiguity; targeted **`CROSSFILTER(..., BOTH)`** expressions were applied inside specific DAX measures (such as `Installment Adoption Rate %` and `avg review score`) while keeping baseline order denominators (`[valid order]`, `[delivered order]`) unaffected.
 
 ---
 
-## 📊 Power BI Dashboard Breakdown (5 Pages)
+## Power BI Dashboard Breakdown (5 Pages)
 
-### 1. GMV & Revenue (`01_gmv_and_revenue.png`)
-* Tracks overall Gross Merchandise Value (GMV), net product revenue, freight costs, and order volume trends across years (`2016–2018`).
-* Provides high-level executive KPIs and time-series performance comparisons.
+### 1. GMV & Revenue
+* **Headline KPIs:**
+  * **GMV:** `15.75M`
+  * **Net Product Revenue:** `13.49M`
+  * **Total Freight:** `2.25M` (`14.30%` of GMV)
+  * **Total Units Sold:** `113K` | **Valid Orders:** `98K`
+* **Key Insights:**
+  * Tracks monthly growth (`MoM`) alongside net product revenue and order volume trends across `2016–2018`.
+  * Maps geographic distribution of total freight, net product revenue, and GMV across Brazil using latitude/longitude coordinates (`lat_avg` and `lng_avg`).
 
-![GMV and Revenue](gmv%20and%20revenue.jpg)
-
----
-
-### 2. Basket & Merchandising (`02_basket_and_merchandising.png`)
-* Analyzes order basket composition, Units Per Transaction (UPT), and product-level merchandising performance.
-* Evaluates how multi-item orders contribute to total revenue and shipping structure.
-
-![Basket and Merchandising](basket%20and%20merchandising.jpg)
+![GMV and Revenue](images/01_gmv_and_revenue.png)
 
 ---
 
-### 3. Category Mix & Pareto Analysis (`03_category_mix_pareto.png`)
-* Applies the **80/20 Pareto Principle** across product categories to identify the vital few categories driving the majority of Olist's revenue.
-* Ranks categories by revenue contribution and cumulative share %.
+### 2. Basket & Merchandising
+* **Headline KPIs:**
+  * **AOV:** `160.34` (`137.41` without freight)
+  * **Average Selling Price (ASP):** `119.79`
+  * **Units Per Transaction (UPT):** `1.15`
+  * **Cancel & Unavailable Rate:** `1.24%` | **High-Freight Ratio:** `3.66%`
+* **Key Insights:**
+  * **Pricing & Basket Outliers:** The `pcs` category stands out as a major high-ticket outlier with an ASP of `1.1K` and AOV of `1.29K`—roughly 8x–9x the overall average.
+  * Highlights high-freight orders (`3.66%`) and category-level price/order-value leaders to guide merchandising and shipping rules.
 
-![Category Mix Pareto](category%20mix%20pareto.jpg)
+![Basket and Merchandising](images/02_basket_and_merchandising.png)
 
 ---
 
-### 4. Payments & Installments (`04_payments_and_installments.png`)
+### 3. Category Mix & Pareto Analysis
+* **Headline KPIs:**
+  * **Total Categories:** `74`
+  * **Average Review Score:** `4.12`
+  * **Total Net Product Revenue:** `13,494,400.74`
+* **Key Insights:**
+  * **Pareto 80/20 Concentration:** Applying cumulative revenue share analysis shows that **17 out of 74 categories (~23%)** generate roughly **80% (`79.68%`)** of net product revenue (`10,751,764.71`).
+  * Top revenue contributors include `beleza_saude` (`9.31%`), `relogios_presentes` (`8.88%`), and `cama_mesa_banho` (`7.68%`), while high-rated niche categories appear in the top 10 average review score chart.
+
+![Category Mix Pareto](images/03_category_mix_pareto.png)
+
+---
+
+### 4. Payments & Installments
 * **Headline KPIs:**
   * **Total Payment Value:** `15.74M` (`15,739,137.01`)
   * **Average Payment Value:** `153.44`
@@ -60,39 +73,38 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
   * **Split-Payment Rate:** `3.05%`
   * **Total Payment Types:** `5`
 * **Key Insights:**
-  * **Credit Card Dominance:** Credit cards account for **`78.47%`** (`12.35M`) of total payment volume with the highest average transaction value (`163`), followed by Boleto (`17.96%`, `2.83M`).
-  * **Category Financing Behavior:** High-ticket categories such as *relogios_presentes* (`67.45%` installment rate, `224.42` avg payment) and *cama_mesa_banho* (`63.34%`) rely heavily on installment plans compared to lower-ticket categories like *telefonia* (`39.95%`).
+  * **Credit Card Dominance:** Credit cards account for **`78.47%`** (`12.35M`) of total payment value with an average payment of `163`, followed by Boleto (`17.96%`, `2.83M`).
+  * **Category Financing Behavior:** Higher-ticket categories such as `relogios_presentes` (`67.45%` installment rate, `224.42` avg payment) and `cama_mesa_banho` (`63.34%`) rely more heavily on installments than categories like `telefonia` (`39.95%`).
 
-![Payments and Installments](payments%20and%20installments.jpg)
+![Payments and Installments](images/04_payments_and_installments.png)
 
 ---
 
-### 5. Retention Funnel, CX & Delivery Performance (`05_retention_funnel_cx_sellers.png`)
+### 5. Retention Funnel, CX & Delivery Performance
 * **Headline KPIs:**
-  * **On-Time Delivery Rate:** `91.88%` (`deliverd_date <= estimated_date`)
-  * **Late Delivery Rate:** `8.11%` (`deliverd_date > estimated_date`)
+  * **On-Time Delivery Rate:** `91.88%`
+  * **Late Delivery Rate:** `8.11%`
   * **Order Fulfillment Rate:** `98.24%`
   * **Delivered Orders:** `96K` (`96,478`)
-  * **Actual Delivery Time:** `12.50` days | **Payment Approval Time:** `1.07` hours/days
+  * **Actual Delivery Time:** `12.50` days | **Payment Approval Time:** `1.07`
 * **Key Insights:**
-  * **Delivery Speed Drives Customer Satisfaction:** Comparing `On-Time Delivery Rate %`, `Late Delivery Rate %`, and `avg review score` across states demonstrates a clear inverse relationship—states with higher late delivery rates (e.g., `RN` at `10.76%`, `MS` at `11.55%`, `TO` at `12.77%`) experience noticeable drops in average review scores compared to high-punctuality states like `PR` (`95.00%` on-time, `4.21` avg review).
-  * **Regional Logistics Breakdown:** Combines geographic order distribution (`delivered order by customer_city`) with a full state-level operational scorecard (`state metrics`).
+  * **Punctuality & Review Correlation:** Comparing `On-Time Delivery Rate %`, `Late Delivery Rate %`, and `avg review score` across states highlights how delivery delays weigh on customer ratings—such as in `RN` (`10.76%` late), `MS` (`11.55%` late), and `TO` (`12.77%` late) versus high-punctuality states like `PR` (`95.00%` on-time, `4.21` avg review).
+  * Combines coordinate-based order mapping (`delivered order by lat_avg and lng_avg`) with a detailed state-level operational scorecard (`state metrics`).
 
-![Retention Funnel CX Sellers](retention%20funnel%20cx%20sellers.jpg)
+![Retention Funnel CX Sellers](images/05_retention_funnel_cx_sellers.png)
 
 ---
 
-## 🛠️ Tech Stack & Tools
+## Tech Stack & Tools
 * **Database & ETL:** SQL Server (T-SQL, Star Schema Modeling, CTEs, Window Functions, Aggregations)
 * **BI & Visualization:** Power BI Desktop (DAX, `CROSSFILTER` modeling, KPI cards, Pareto & Dual-Axis Combo Charts, Geographic Maps)
 * **Version Control & Documentation:** Git & GitHub
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 ```text
 ├── images/
-│   ├── Relationships.png
 │   ├── 01_gmv_and_revenue.png
 │   ├── 02_basket_and_merchandising.png
 │   ├── 03_category_mix_pareto.png
