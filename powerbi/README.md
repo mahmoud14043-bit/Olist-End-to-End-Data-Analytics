@@ -19,7 +19,7 @@ The data warehouse is modeled around the central **`olist fact_order`** table co
   * `dim_date` & `olist dim_customer` ➔ `olist fact_order`
   * `olist dim_category` & `olist dim_seller` ➔ `olist fact_order_item`
 
-![Data Model Relationships](Relationships.png)
+
 
 ### Key DAX Modeling Technique
 To keep the model fast and free of relationship ambiguity, bidirectional filtering was avoided at the schema level. Instead, targeted **`CROSSFILTER(..., BOTH)`** expressions were applied inside specific DAX measures (such as `Installment Adoption Rate %` and `avg review score`) to propagate filters accurately across `fact_order_item` ➔ `fact_order` ➔ `fact_payment` / `dim_reviews` while keeping baseline denominators (`[valid order]`, `[delivered order]`) unaffected.
@@ -40,7 +40,7 @@ To keep the model fast and free of relationship ambiguity, bidirectional filteri
 * Analyzes order basket composition, Units Per Transaction (UPT), and product-level merchandising performance.
 * Evaluates how multi-item orders contribute to total revenue and shipping structure.
 
-![Basket and Merchandising](basket%20and%20merchandising.png)
+![Basket and Merchandising](basketandmerchandising.jpg)
 
 ---
 
